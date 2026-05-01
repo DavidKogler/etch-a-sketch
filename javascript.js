@@ -1,6 +1,20 @@
 const container = document.querySelector(".gridContainer");
-const gridSize = 16;
+const btnSize = document.querySelector(".btnSize");
+const initialSize = 16;
 const gridWidth = 720;
+
+let gridSize = initialSize;
+btnSize.addEventListener("click", () => setGridSize());
+
+function setGridSize() {
+    // let userInput = prompt("Please enter new grid size (max. 100)", 100);
+    
+    if (!isNaN(userInput) && userInput <= 100 && userInput >= 1) {
+        gridSize = userInput;
+    } else {
+        alert("Invalid entry!\nPlease ensure you enter a number between 1 and 100");
+    }
+}
 
 for (i = 0; i < gridSize; i++) {
     const rowContainer = document.createElement("div");
