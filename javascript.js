@@ -19,7 +19,6 @@ function setGridSize() {
 }
 
 function drawGrid(gridSize) {
-    container.re
 
     for (i = 0; i < gridSize; i++) {
         const rowContainer = document.createElement("div");
