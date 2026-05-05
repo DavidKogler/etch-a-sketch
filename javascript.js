@@ -7,29 +7,40 @@ let gridSize = initialSize;
 btnSize.addEventListener("click", () => setGridSize());
 
 function setGridSize() {
-    // let userInput = prompt("Please enter new grid size (max. 100)", 100);
+    let userInput = prompt("Please enter new grid size (max. 100)", 100);
     
     if (!isNaN(userInput) && userInput <= 100 && userInput >= 1) {
         gridSize = userInput;
+        clearGrid();
+        drawGrid(gridSize);
     } else {
         alert("Invalid entry!\nPlease ensure you enter a number between 1 and 100");
     }
 }
 
-for (i = 0; i < gridSize; i++) {
-    const rowContainer = document.createElement("div");
-    rowContainer.classList.add("rowContainer");
-    
-    for (j = 0; j < gridSize; j++) {
-        const element = document.createElement("div");
-        element.classList.add("gridElement")
-        element.addEventListener("mouseenter", () => element.classList.add("hoverEffect"));
-        element.style.height = (gridWidth / gridSize) + `px`;
-        element.style.width = element.style.height;
+function drawGrid(gridSize) {
+    container.re
+
+    for (i = 0; i < gridSize; i++) {
+        const rowContainer = document.createElement("div");
+        rowContainer.classList.add("rowContainer");
         
-        rowContainer.appendChild(element);
+        for (j = 0; j < gridSize; j++) {
+            const element = document.createElement("div");
+            element.classList.add("gridElement")
+            element.addEventListener("mouseenter", () => element.classList.add("hoverEffect"));
+            element.style.height = (gridWidth / gridSize) + `px`;
+            element.style.width = element.style.height;
+            
+            rowContainer.appendChild(element);
+        }
+        
+        container.appendChild(rowContainer);
     }
-    
-    
-    container.appendChild(rowContainer);
 }
+
+function clearGrid() {
+    container.querySelectorAll("*").forEach(child => child.remove());
+}
+
+drawGrid(gridSize);
