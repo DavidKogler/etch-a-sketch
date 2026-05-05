@@ -27,8 +27,10 @@ function drawGrid(gridSize) {
         
         for (j = 0; j < gridSize; j++) {
             const element = document.createElement("div");
-            element.classList.add("gridElement")
-            element.addEventListener("mouseenter", () => element.classList.add("hoverEffect"));
+            element.classList.add("gridElement");
+            element.addEventListener("mouseenter", () => changeOpacity(element));
+            element.style.backgroundColor = randomColor();
+            element.style.opacity = 0;
             element.style.height = (gridWidth / gridSize) + `px`;
             element.style.width = element.style.height;
             
@@ -36,6 +38,22 @@ function drawGrid(gridSize) {
         }
         
         container.appendChild(rowContainer);
+    }
+}
+
+function randomColor() {
+    redVal = Math.round((Math.random() * 255));
+    greenVal = Math.round((Math.random() * 255));
+    blueVal = Math.round((Math.random() * 255));
+
+    return `rgba(${redVal}, ${greenVal}, ${blueVal})`;
+}
+
+function changeOpacity(element) {
+    const currOpacity = element.style.opacity;
+    
+    if (currOpacity < 1) {
+        element.style.opacity = Number(currOpacity) + 0.1;
     }
 }
 
