@@ -20,23 +20,16 @@ function setGridSize() {
 
 function drawGrid(gridSize) {
 
-    for (i = 0; i < gridSize; i++) {
-        const rowContainer = document.createElement("div");
-        rowContainer.classList.add("rowContainer");
+    for (i = 0; i < gridSize ** 2; i++) {
+        const element = document.createElement("div");
+        element.classList.add("gridElement");
+        element.addEventListener("mouseenter", () => changeOpacity(element));
+        element.style.backgroundColor = randomColor();
+        element.style.opacity = 0;
+        element.style.height = (gridWidth / gridSize) + `px`;
+        element.style.width = element.style.height;
         
-        for (j = 0; j < gridSize; j++) {
-            const element = document.createElement("div");
-            element.classList.add("gridElement");
-            element.addEventListener("mouseenter", () => changeOpacity(element));
-            element.style.backgroundColor = randomColor();
-            element.style.opacity = 0;
-            element.style.height = (gridWidth / gridSize) + `px`;
-            element.style.width = element.style.height;
-            
-            rowContainer.appendChild(element);
-        }
-        
-        container.appendChild(rowContainer);
+        container.appendChild(element);
     }
 }
 
